@@ -1,0 +1,66 @@
+/* ===== NAVBAR BASE ===== */
+.navbar {
+  background: transparent !important;
+  padding: 0.75rem 0;
+  box-shadow: none;
+  z-index: 1030;
+}
+
+/* Align navbar with page content */
+.navbar .container-fluid {
+  max-width: 1200px;
+}
+
+/* ===== BRAND ===== */
+.navbar-brand {
+  color: #198754; /* green */
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link {
+  color: #198754; /* green text */
+  position: relative;
+  padding: 0.75rem 1.25rem;
+  background: transparent !important;
+  border: none !important;
+  transition: color 0.2s ease;
+  margin-top: 1rem;
+}
+
+/* underline (hidden by default) */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  bottom: 4px;
+  width: 0;
+  height: 3px;
+  background-color: #dc3545; /* red underline */
+  transition: width 0.25s ease;
+}
+
+/* hover underline */
+.nav-link:hover {
+  color: #198754;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* active = underline only */
+.nav-link.active {
+  color: #198754;
+}
+
+.nav-link.active::after {
+  width: 80%;
+}
+
+/* ===== NAV ITEMS ===== */
+.navbar-nav {
+  align-items: center;
+}
+

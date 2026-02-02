@@ -1,0 +1,22 @@
+# ASP.NET
+bin/
+obj/
+*.user
+*.vs/
+*.suo
+*.dbmdl
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.env
+package-lock.json
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

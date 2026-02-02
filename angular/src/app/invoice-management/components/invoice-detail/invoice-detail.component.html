@@ -1,0 +1,180 @@
+<app-header></app-header>
+
+<div class="container-fluid mt-4">
+  <!-- Header with Actions -->
+  <div class="page-header d-flex justify-content-between align-items-start mb-4">
+    <div class="header-left">
+      <button class="btn btn-outline-success btn-back" (click)="goBack()">
+        <i class="fas fa-arrow-left me-1"></i>Back to List
+      </button>
+      <h2 class="page-title text-success">
+        <i class="fas fa-file-invoice me-2 text-success"></i>{{ pageTitle }}
+      </h2>
+    </div>
+
+    <div class="header-actions">
+      <button *ngIf="!isEditMode && invoiceId" class="btn btn-warning btn-action" (click)="toggleEditMode()">
+        <i class="fas fa-edit me-1"></i>Edit Invoice
+      </button>
+      <button *ngIf="isEditMode" class="btn btn-success btn-action" (click)="save()" [disabled]="form.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-1"></span>
+        <i class="fas fa-save me-1"></i>{{ invoiceId ? 'Update' : 'Create' }} Invoice
+      </button>
+      <button *ngIf="isEditMode" class="btn btn-secondary btn-action" (click)="cancel()">
+        <i class="fas fa-times-circle me-1"></i>Cancel
+      </button>
+      <button *ngIf="!isEditMode && invoiceId" class="btn btn-danger btn-action" (click)="delete()">
+        <i class="fas fa-trash me-1"></i>Delete Invoice
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading && !invoice" class="text-center py-5 w-100">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-3 text-muted">Loading invoice data...</p>
+  </div>
+
+  <!-- Invoice Detail Card -->
+  <div class="card w-100" *ngIf="!isLoading && (invoice || isEditMode)">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-2">
+        <i class="fas fa-info-circle me-2"></i>Invoice Information
+      </h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="form">
+        <div class="row g-3">
+          <!-- Customer -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              <i class="fas fa-user me-2"></i>Customer
+              <span *ngIf="isEditMode" class="text-danger">*</span>
+            </label>
+            <select formControlName="customerId" class="form-select" [class.is-invalid]="isEditMode && f['customerId'].invalid && f['customerId'].touched">
+              <option value="">Select a customer</option>
+              <option *ngFor="let c of customers" [value]="c.id">
+                {{ c.name }} ({{ c.email }})
+              </option>
+            </select>
+            <div *ngIf="isEditMode && f['customerId'].invalid && f['customerId'].touched" class="invalid-feedback d-block">
+              Please select a customer
+            </div>
+          </div>
+
+          <!-- Invoice Date -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              <i class="fas fa-calendar me-2"></i>Invoice Date
+              <span *ngIf="isEditMode" class="text-danger">*</span>
+            </label>
+            <input type="date" formControlName="invoiceDate" class="form-control" [class.is-invalid]="isEditMode && f['invoiceDate'].invalid && f['invoiceDate'].touched">
+            <div *ngIf="isEditMode && f['invoiceDate'].invalid && f['invoiceDate'].touched" class="invalid-feedback d-block">
+              Invoice date is required
+            </div>
+          </div>
+
+          <!-- Due Date -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              <i class="fas fa-calendar-check me-2"></i>Due Date
+              <span *ngIf="isEditMode" class="text-danger">*</span>
+            </label>
+            <input type="date" formControlName="dueDate" class="form-control" [class.is-invalid]="isEditMode && f['dueDate'].invalid && f['dueDate'].touched">
+            <div *ngIf="isEditMode && f['dueDate'].invalid && f['dueDate'].touched" class="invalid-feedback d-block">
+              Due date is required
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              <i class="fas fa-tag me-2"></i>Status
+            </label>
+            <select formControlName="status" class="form-select">
+              <option *ngFor="let status of invoiceStatuses" [value]="status.value">{{ status.label }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0"><i class="fas fa-list me-2"></i>Line Items</h5>
+            <button *ngIf="isEditMode" type="button" class="btn btn-sm btn-success" (click)="addLineItem()">
+              <i class="fas fa-plus me-1"></i>Add Item
+            </button>
+          </div>
+
+          <div formArrayName="lineItems">
+            <div *ngFor="let item of lineItems.controls; let i = index" class="card mb-3">
+              <div class="card-body">
+                <div class="row g-3 align-items-center">
+                  <div class="col-12 col-md-5">
+                    <label class="form-label fw-bold">Description <span *ngIf="isEditMode" class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [formControlName]="i" formControlName="description" placeholder="Service description">
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <label class="form-label fw-bold">Quantity</label>
+                    <input type="number" min="1" class="form-control" [formControlName]="i" formControlName="quantity">
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <label class="form-label fw-bold">Unit Price</label>
+                    <div class="input-group">
+                      <span class="input-group-text">$</span>
+                      <input type="number" step="0.01" min="0.01" class="form-control" [formControlName]="i" formControlName="unitPrice">
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <label class="form-label fw-bold">Line Total</label>
+                    <div class="form-control bg-light">$ {{ getLineItemTotal(i) | number:'1.2-2' }}</div>
+                  </div>
+                  <div class="col-6 col-md-1 d-flex align-items-end">
+                    <button *ngIf="isEditMode" type="button" class="btn btn-sm btn-danger" (click)="removeLineItem(i)" [disabled]="lineItems.length === 1">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Total -->
+        <div class="alert alert-primary text-end mt-3 mb-0">
+          <h5 class="mb-0"><i class="fas fa-calculator me-2"></i>Total Amount: <strong>${{ getInvoiceTotal() | number:'1.2-2' }}</strong></h5>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invoice Info Cards (View Mode) -->
+  <div *ngIf="!isLoading && invoice && !isEditMode" class="row mt-4 g-3">
+    <div class="col-12 col-md-3">
+      <div class="card text-white bg-info">
+        <div class="card-header"><i class="fas fa-user me-2"></i>Customer</div>
+        <div class="card-body"><h6>{{ getCustomerName(invoice.customerId) }}</h6></div>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="card text-white bg-success">
+        <div class="card-header"><i class="fas fa-tag me-2"></i>Status</div>
+        <div class="card-body">
+          <span class="badge {{ getStatusBadgeClass(invoice.status) }} fs-5 px-3 py-2">{{ getStatusText(invoice.status) }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="card text-white bg-warning">
+        <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Due Date</div>
+        <div class="card-body"><h6>{{ invoice.dueDate | date:'fullDate' }}</h6></div>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="card text-white bg-danger">
+        <div class="card-header"><i class="fas fa-hashtag me-2"></i>Invoice ID</div>
+        <div class="card-body"><h6>{{ invoice.id | slice:0:8 }}...</h6></div>
+      </div>
+    </div>
+  </div>
+</div>

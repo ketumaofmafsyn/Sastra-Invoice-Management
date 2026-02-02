@@ -1,0 +1,81 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-success fw-bold">
+      <i class="fas fa-file-invoice-dollar me-2"></i>Invoice Management
+    </h2>
+    <button 
+      class="btn btn-success btn-lg px-4" 
+      (click)="createInvoice()">
+      <i class="fas fa-plus-circle me-2"></i>Create Invoice
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading invoices...</p>
+  </div>
+
+  <!-- Invoice Table -->
+  <div class="table-responsive" *ngIf="!isLoading && invoices.length">
+    <table class="table table-hover table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Invoice #</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Items</th>
+          <th class="text-end">Total</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inv of invoices">
+          <td><strong>{{ inv.id.substring(0, 8) }}</strong></td>
+          <td>{{ getCustomerName(inv.customerId) }}</td>
+          <td>{{ inv.invoiceDate | date:'shortDate' }}</td>
+          <td>{{ inv.dueDate | date:'shortDate' }}</td>
+          <td>
+            <span class="badge {{ getStatusBadgeClass(inv.status) }} text-white">
+              {{ getStatusText(inv.status) }}
+            </span>
+          </td>
+          <td>{{ inv.lineItems?.length || 0 }} items</td>
+          <td class="text-end fw-bold">
+            ${{ getTotalAmount(inv) | number:'1.2-2' }}
+          </td>
+         <td class="text-end">
+  <button 
+    class="btn btn-sm btn-info me-1" 
+    title="View Details"
+    (click)="viewInvoice(inv.id)">
+    <i class="fas fa-eye"></i>
+  </button>
+  <button 
+    class="btn btn-sm btn-danger" 
+    title="Delete"
+    (click)="deleteInvoice(inv.id)">
+    <i class="fas fa-trash"></i>
+  </button>
+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && invoices.length === 0" class="alert alert-info text-center py-5">
+    <i class="fas fa-file-invoice fa-3x mb-3 text-success"></i>
+    <h4>No invoices found</h4>
+    <p class="text-success">Click "Create Invoice" to create your first invoice</p>
+    <button class="btn btn-success mt-3" (click)="createInvoice()">
+      <i class="fas fa-plus me-1"></i>Create First Invoice
+    </button>
+  </div>
+</div>
+

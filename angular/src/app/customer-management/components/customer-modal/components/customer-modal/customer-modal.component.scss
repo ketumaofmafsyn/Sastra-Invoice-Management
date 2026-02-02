@@ -1,0 +1,119 @@
+/* Cancel button hover to match submit button green */
+.cancel-btn:hover {
+  background-color: #198754; /* same as Bootstrap btn-success */
+  color: white;
+  border-color: #198754;
+}
+/* Card and button full-width on small devices */
+@media (max-width: 767.98px) {
+  .card {
+    width: 100% !important;
+  }
+  .card-body {
+    padding: 1rem;
+  }
+  .cancel-btn,
+  .submit-btn {
+    width: 100% !important;
+  }
+}
+/* Cancel button hover */
+.btn.text-danger.border-danger.bg-white:hover {
+  background-color: #198754; /* same green as submit button */
+  color: #fff;                /* text turns white */
+  border-color: #198754;      /* border changes to green too */
+  transition: 0.3s;           /* smooth transition */
+}
+/* Ensure card takes full width on small screens */
+@media (max-width: 767.98px) {
+  .card {
+    width: 100% !important;
+  }
+  .card-body {
+    padding: 1rem; /* optional: reduce padding on small screens */
+  }
+}
+
+
+.card {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  border: none;
+ 
+}
+ .card-headers{
+     background-color: #4fbf67 !important;
+ }
+
+
+.card-header {
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-right: none;
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+}
+
+.alert {
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  /* Make the container full width, remove padding */
+  .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Card padding remains, but content spans full width */
+  .card-body {
+    padding-left: 1rem;  /* optional: keep a little spacing */
+    padding-right: 1rem;
+  }
+
+  /* Stack label + input vertically */
+  .row.mb-3,
+  .row.mb-4 {
+    flex-direction: column;
+  }
+
+  /* Labels full width on mobile */
+  .row.mb-3 label,
+  .row.mb-4 label {
+    width: 100%;
+    margin-bottom: 0.25rem; /* small spacing */
+  }
+
+  /* Inputs take full width */
+  .row.mb-3 .col-sm-9,
+  .row.mb-4 .col-sm-9 {
+    width: 100%;
+    padding-left: 0;  /* remove grid padding */
+    padding-right: 0;
+  }
+
+  /* Action buttons stacked and full width */
+  .d-flex.justify-content-end.gap-3.pt-3.border-top {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .d-flex.justify-content-end.gap-3.pt-3.border-top button {
+    width: 100%;
+  }
+}

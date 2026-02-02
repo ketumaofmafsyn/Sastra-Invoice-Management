@@ -1,0 +1,18 @@
+{
+  "/api": {
+    "target": "https://localhost:44391",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/account": {
+    "target": "https://localhost:44391",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/abp": {
+    "target": "https://localhost:44391",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

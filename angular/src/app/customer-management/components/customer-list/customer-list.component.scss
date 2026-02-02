@@ -1,0 +1,66 @@
+/* Mobile styles */
+@media (max-width: 768px) {
+  /* Container edge-to-edge on mobile */
+  .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Header + button stack vertically */
+  .d-flex.justify-content-between.align-items-center.mb-4 {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .d-flex.justify-content-between.align-items-center.mb-4 h2 {
+    text-align: center;
+    width: 100%;
+  }
+
+  .d-flex.justify-content-between.align-items-center.mb-4 button {
+    width: 100%; /* full width button */
+  }
+
+  /* Table scrolls horizontally */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  }
+
+  .table-responsive table {
+    width: 100%;        /* table fills container */
+    min-width: 600px;   /* ensures scrolling if content wider than screen */
+    white-space: nowrap; /* prevents wrapping of text */
+  }
+
+  .table-responsive td .btn {
+    white-space: nowrap; /* keeps action icons aligned */
+  }
+
+  /* Truncated text optional — remove max-width to scroll naturally */
+  .table-responsive td.text-truncate {
+    max-width: none;
+  }
+
+  /* Empty state center content */
+  .alert.text-center.py-5 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .alert.text-center.py-5 h4,
+  .alert.text-center.py-5 p,
+  .alert.text-center.py-5 button {
+    width: 100%;
+  }
+
+  .alert.text-center.py-5 button {
+    margin-top: 1rem;
+  }
+
+  /* Loading spinner and text center */
+  .text-center.py-5 p {
+    font-size: 0.9rem;
+  }
+}

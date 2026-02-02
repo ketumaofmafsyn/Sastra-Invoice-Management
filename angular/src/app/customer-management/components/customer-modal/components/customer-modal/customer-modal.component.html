@@ -1,0 +1,111 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-2 d-flex align-items-center flex-wrap">
+        <i class="fas fa-user me-2"></i>{{ pageTitle }}
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Loading Spinner -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Loading customer data...</p>
+      </div>
+
+      <!-- Customer Form -->
+      <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!isLoading">
+        <div class="row g-3">
+          <!-- Name -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              Name <span class="text-danger">*</span>
+            </label>
+            <input type="text" formControlName="name" class="form-control" 
+              placeholder="Enter customer name"
+              [class.is-invalid]="f['name'].touched && f['name'].invalid">
+            <div *ngIf="f['name'].touched && f['name'].hasError('required')" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i>Name is required
+            </div>
+            <div *ngIf="f['name'].touched && f['name'].hasError('maxlength')" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i>Maximum 128 characters
+            </div>
+            <small class="form-text text-muted mt-1">{{ f['name'].value?.length || 0 }} / 128 characters</small>
+          </div>
+
+          <!-- Email -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+              <input type="email" formControlName="email" class="form-control"
+                placeholder="customer@example.com"
+                [class.is-invalid]="f['email'].touched && f['email'].invalid">
+            </div>
+            <div *ngIf="f['email'].touched && f['email'].hasError('email')" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i>Please enter a valid email
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">Phone</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-phone"></i></span>
+              <input type="tel" formControlName="phoneNumber" class="form-control" placeholder="+1-555-0000">
+            </div>
+          </div>
+
+          <!-- Tax Number -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">Tax Number</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-file-invoice"></i></span>
+              <input type="text" formControlName="taxNumber" class="form-control" placeholder="Tax ID or VAT number">
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="col-12">
+            <label class="form-label fw-bold">Address</label>
+            <textarea formControlName="address" class="form-control" rows="3" placeholder="Street address, city, state, zip"></textarea>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+     <!-- Buttons -->
+<div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-4">
+  <!-- Cancel Button -->
+  <button 
+  type="button"
+  class="btn w-100 w-md-auto text-danger border border-danger bg-white"
+  (click)="cancel()"
+  (mouseenter)="hover = true"
+  (mouseleave)="hover = false"
+  [ngStyle]="{
+    'background-color': hover ? '#198754' : 'white',
+    'color': hover ? 'white' : '#dc3545',
+    'border-color': hover ? '#198754' : '#dc3545',
+    'transition': '0.3s'
+  }"
+>
+  <i class="fas fa-times-circle me-2"></i>Cancel
+</button>
+
+  <!-- Submit Button -->
+  <button type="submit" 
+          class="btn btn-success w-100 w-md-auto"
+          [class.btn-outline-success]="form.invalid"
+          [class.btn-success]="form.valid">
+    <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+    <i class="fas fa-save me-2"></i>
+    <span *ngIf="form.valid">{{ isEditMode ? 'Update Customer' : 'Create Customer' }}</span>
+    <span *ngIf="!form.valid" class="text-muted">{{ isEditMode ? 'Fix Errors to Update' : 'Fix Errors to Create' }}</span>
+  </button>
+</div>
+
+      </form>
+    </div>
+  </div>
+</div>

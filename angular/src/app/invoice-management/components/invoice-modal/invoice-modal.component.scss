@@ -1,0 +1,84 @@
+/* Card styling */
+.card {
+  border: none;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  background-color: #28a745 !important; /* success green */
+  color: #fff;
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+/* Inputs focus */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Input group styling */
+.input-group-text {
+  background-color: #f8f9fa;
+  border-right: none;
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+}
+
+/* Buttons styling */
+.btn {
+  transition: all 0.3s ease;
+}
+
+/* Cancel button hover → green like submit */
+.btn.text-danger.border-danger.bg-white:hover {
+  background-color: #198754; /* bootstrap success dark */
+  color: white;
+  border-color: #198754;
+}
+
+/* Submit button hover */
+.btn.btn-success:hover {
+  background-color: #157347; /* slightly darker green */
+  border-color: #146c43;
+}
+
+/* Full width buttons on all screens */
+.d-flex.justify-content-end button {
+  width: 100% !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+  .container {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .card {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .d-flex.justify-content-end {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Add line item button full width */
+  .btn-sm.btn-success {
+    width: 100% !important;
+  }
+}
+
+/* Table responsiveness: allow horizontal scroll without max-width */
+.table-responsive {
+  overflow-x: auto;
+}

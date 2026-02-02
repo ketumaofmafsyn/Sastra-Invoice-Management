@@ -1,0 +1,160 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-2 d-flex align-items-center flex-wrap">
+        <i class="fas fa-file-invoice me-2"></i>{{ pageTitle }}
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Loading Spinner -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Loading invoice data...</p>
+      </div>
+
+      <!-- Invoice Form -->
+      <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!isLoading">
+        <div class="row g-3">
+          <!-- Customer -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              Customer <span class="text-danger">*</span>
+            </label>
+            <select formControlName="customerId" class="form-select">
+              <option value="">Select a customer</option>
+              <option *ngFor="let customer of customers" [value]="customer.id">
+                {{ customer.name }} ({{ customer.email }})
+              </option>
+            </select>
+            <div *ngIf="f['customerId'].touched && f['customerId'].invalid" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i> Please select a customer
+            </div>
+          </div>
+
+          <!-- Invoice Date -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              Invoice Date <span class="text-danger">*</span>
+            </label>
+            <input type="date" formControlName="invoiceDate" class="form-control">
+            <div *ngIf="f['invoiceDate'].touched && f['invoiceDate'].invalid" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i> Invoice date is required
+            </div>
+          </div>
+
+          <!-- Due Date -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              Due Date <span class="text-danger">*</span>
+            </label>
+            <input type="date" formControlName="dueDate" class="form-control">
+            <div *ngIf="f['dueDate'].touched && f['dueDate'].invalid" class="invalid-feedback d-block">
+              <i class="fas fa-exclamation-triangle me-1"></i> Due date is required
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="col-12 col-md-6">
+            <label class="form-label fw-bold">
+              Status <span class="text-danger">*</span>
+            </label>
+            <select formControlName="status" class="form-select">
+              <option *ngFor="let status of invoiceStatuses" [value]="status.value">
+                {{ status.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+      <!-- Line Items Section -->
+<div formArrayName="lineItems">
+  <div *ngFor="let item of lineItems.controls; let i = index" [formGroupName]="i" class="card mb-2">
+    <div class="card-body">
+      <div class="row g-3">
+        <!-- Description -->
+        <div class="col-12 col-md-5">
+          <label class="form-label fw-bold">Description <span class="text-danger">*</span></label>
+          <input 
+            type="text" 
+            formControlName="description"
+            class="form-control" 
+            placeholder="Service description">
+        </div>
+
+        <!-- Quantity -->
+        <div class="col-12 col-md-2">
+          <label class="form-label fw-bold">Quantity <span class="text-danger">*</span></label>
+          <input 
+            type="number" 
+            formControlName="quantity"
+            min="1" 
+            class="form-control">
+        </div>
+
+        <!-- Unit Price -->
+        <div class="col-12 col-md-2">
+          <label class="form-label fw-bold">Unit Price <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input 
+              type="number" 
+              formControlName="unitPrice"
+              step="0.01" 
+              min="0.01" 
+              class="form-control">
+          </div>
+        </div>
+
+        <!-- Line Total -->
+        <div class="col-12 col-md-2">
+          <label class="form-label fw-bold">Line Total</label>
+          <div class="form-control bg-light">${{ getLineItemTotal(i) | number:'1.2-2' }}</div>
+        </div>
+
+        <!-- Remove Button -->
+        <div class="col-12 col-md-1 d-flex align-items-end">
+          <button 
+            type="button" 
+            class="btn btn-danger w-100" 
+            (click)="removeLineItem(i)" 
+            [disabled]="lineItems.length === 1">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Invoice Total -->
+        <div class="alert alert-primary text-end mb-3">
+          <h5 class="mb-0">Total Amount: ${{ getInvoiceTotal() | number:'1.2-2' }}</h5>
+        </div>
+
+        <!-- Action Buttons -->
+<div class="d-flex flex-column flex-md-row justify-content-end gap-2 mt-4">
+  <!-- Cancel Button -->
+  <button 
+    type="button" 
+    class="btn text-danger border border-danger bg-white cancel-btn w-100 w-md-auto" 
+    (click)="cancel()">
+    <i class="fas fa-times-circle me-2"></i>Cancel
+  </button>
+
+  <!-- Submit Button -->
+  <button 
+    type="submit" 
+    class="btn submit-btn w-100 w-md-auto"
+    [ngClass]="{'btn-success': form.valid, 'btn-outline-success': form.invalid}">
+    <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+    <i class="fas fa-save me-2"></i>
+    <span *ngIf="form.valid">{{ isEditMode ? 'Update Invoice' : 'Create Invoice' }}</span>
+    <span *ngIf="!form.valid" class="text-muted">{{ isEditMode ? 'Fix Errors to Update' : 'Fix Errors to Create' }}</span>
+  </button>
+</div>
+      </form>
+    </div>
+  </div>
+</div>

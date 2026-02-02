@@ -1,0 +1,155 @@
+/* Full width container for mobile */
+.container, .container-fluid {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  max-width: 100% !important;
+}
+
+/* Header layout */
+.d-flex.justify-content-between.align-items-center.mb-4 {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.d-flex > div:first-child, .d-flex > div:last-child {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+/* Buttons full width on mobile */
+button.btn-warning,
+button.btn-success,
+button.btn-secondary,
+button.btn-danger,
+button.btn-outline-secondary {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+/* Cancel button hover style */
+button.btn-secondary {
+  color: #dc3545;
+  border-color: #dc3545;
+  background-color: white;
+  transition: all 0.3s;
+}
+
+button.btn-secondary:hover {
+  background-color: #198754;
+  border-color: #198754;
+  color: white;
+}
+
+/* Page title spacing */
+h2 {
+  margin-top: 0.25rem;
+}
+
+/* Card styling */
+.card {
+  width: 100%;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Card header */
+.card-header {
+  border-bottom: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+/* Responsive line items */
+div[formArrayName="lineItems"] .card {
+  margin-bottom: 1rem;
+}
+
+/* Desktop overrides */
+@media(min-width: 768px) {
+  /* Header left and right side */
+  .d-flex > div:first-child {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    width: auto;
+  }
+  .d-flex > div:last-child {
+    flex-direction: row;
+    width: auto;
+  }
+
+  /* Buttons */
+  button.btn-warning,
+  button.btn-success,
+  button.btn-secondary,
+  button.btn-danger,
+  button.btn-outline-secondary {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  /* Page title spacing */
+  h2 {
+    margin-top: 0;
+  }
+}
+
+/* Form controls spacing for invoice line items */
+div[formArrayName="lineItems"] .row.align-items-center {
+  gap: 0.5rem;
+}
+
+div[formArrayName="lineItems"] .col-md-5,
+div[formArrayName="lineItems"] .col-md-2,
+div[formArrayName="lineItems"] .col-md-1 {
+  margin-bottom: 0.5rem;
+}
+
+/* Invoice total box */
+.alert-primary {
+  border-radius: 0.5rem;
+}
+/* Full width for mobile */
+.page-header {
+  flex-wrap: wrap; /* allow items to wrap */
+  gap: 0.5rem;     /* spacing between elements */
+}
+
+/* Stack header items vertically on mobile */
+.header-left,
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+/* Make buttons full width on mobile */
+.btn-action,
+.btn-back {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+/* Desktop layout */
+@media(min-width: 768px){
+  .header-left {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 0.5rem;
+  }
+  .header-actions {
+    flex-direction: row;
+    width: auto;
+  }
+  .btn-action,
+  .btn-back {
+    width: auto;
+    margin-bottom: 0;
+  }
+  .page-title {
+    margin-top: 0;
+  }
+}

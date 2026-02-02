@@ -1,0 +1,65 @@
+/* Full width for mobile */
+.container-fluid {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  max-width: 100% !important;
+}
+
+/* Header layout */
+.page-header {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-left, .header-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+/* Buttons full width on mobile */
+.btn-action, .btn-back {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+/* Cancel button hover */
+.btn-cancel {
+  color: #dc3545;
+  border-color: #dc3545;
+  background-color: white;
+  transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+  background-color: #198754;
+  border-color: #198754;
+  color: white;
+}
+
+/* Page title */
+.page-title {
+  margin-top: 0.25rem;
+}
+
+/* Desktop */
+@media(min-width: 768px){
+  .header-left {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    width: auto;
+  }
+  .header-actions {
+    flex-direction: row;
+    width: auto;
+  }
+  .btn-action, .btn-back {
+    width: auto;
+    margin-bottom: 0;
+  }
+  .page-title {
+    margin-top: 0;
+  }
+}
